@@ -1,0 +1,80 @@
+NOTICE
+
+Software: universal-database (the "Software"), including its source code,
+documentation and any packaged distribution of it.
+
+Licensor: Saraswati Systems LLP, a limited liability partnership registered in
+India (LLPIN ACX-8687), Gopalganj, Bihar, India. Contact: admin@saraswatisystems.com.
+
+1. LICENSE OFFER
+
+The Licensor offers the Software under each of the following licenses, at your
+option. You may accept either one, and you will then hold that license on its
+terms:
+
+  (a) PolyForm Small Business License 1.0.0, in the file LICENSE.md; or
+  (b) PolyForm Noncommercial License 1.0.0, in the file LICENSE-NONCOMMERCIAL.md.
+
+In each of those licenses, "licensor" means Saraswati Systems LLP and
+"software" means the Software in the version that this NOTICE accompanies.
+
+Any use not permitted by one of those two licenses, or by section 5
+(evaluation), requires a separate written commercial license agreement signed
+by the Licensor. No other license is granted or implied.
+
+2. EACH RECIPIENT NEEDS ITS OWN LICENSE
+
+Neither license may be sublicensed or transferred. If you receive the Software
+from anyone other than the Licensor, you still need your own license: either
+your use qualifies under (a) or (b) above, or you hold a commercial license.
+
+3. VERSIONS
+
+This NOTICE and the license files included with a version of the Software
+govern that version. The Licensor may offer future versions on different terms.
+Changing the terms of a future version does not change the license you already
+hold for a version you received earlier, provided you comply with it.
+
+4. ORDER OF PRECEDENCE
+
+If documents conflict, this order applies, highest first:
+
+  (1) a commercial license agreement signed by the Licensor, as between its
+      parties;
+  (2) this NOTICE;
+  (3) LICENSE.md and LICENSE-NONCOMMERCIAL.md;
+  (4) all other documentation, including README.md, which is informational
+      only and grants no rights.
+
+5. ADDITIONAL PERMISSION: EVALUATION
+
+In addition to the licenses in section 1, the Licensor grants any company,
+including one that does not qualify under either license, a free,
+non-transferable permission to use the Software for evaluation only, for 30
+days from that company's first use of any version of the Software.
+
+"Evaluation only" means internal testing to decide whether to obtain a
+commercial license. It does not include production use, use with live
+customer or business data in a production system, use to provide services to
+anyone, or redistribution. The 30 days run once per company (as "your
+company" is defined in LICENSE.md), not once per version or per person. When
+they end, the company must either hold a commercial license or stop all use
+that is not otherwise licensed.
+
+6. CLARIFICATION: REVENUE IN OTHER CURRENCIES
+
+For the revenue limit in LICENSE.md, revenue earned or reported in a currency
+other than US dollars is converted to US dollars at the average of the
+Reserve Bank of India reference rates (or, for a currency the Reserve Bank of
+India does not publish, the average of the official central-bank rates of
+that currency's country) over the same tax year.
+
+7. CONTRIBUTIONS
+
+Anyone who submits a contribution to the Software, by any channel, agrees
+that the Contributor License Agreement in CLA.md applies to that contribution.
+The Licensor also requires contributors to sign it, and may refuse any
+contribution from someone who has not. A contribution is not part of the
+Software, and is not covered by sections 1 to 6, until the Licensor accepts it.
+
+Required Notice: Copyright (c) 2026 Saraswati Systems LLP (LLPIN ACX-8687), Gopalganj, Bihar, India. Author: Abhinav Priyadarshi.

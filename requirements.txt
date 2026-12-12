@@ -1,0 +1,4 @@
+# Optional runtime dependencies of the database engine.
+# zstandard: only needed for opt-in COW page compression (SOV_COW_COMPRESS=zstd1 or CowTree(compress="zstd1")).
+# Without it the engine works unchanged; a compressed store refuses to open (CowError), never falls back.
+zstandard==0.25.0

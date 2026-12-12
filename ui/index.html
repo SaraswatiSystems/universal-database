@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DB Console</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header id="app-header" class="app-header">
+  <span class="brand">DB Console</span>
+  <span id="engine-info" class="engine-info"></span>
+  <span id="engine-status" class="engine-status"></span>
+  <nav id="nav" class="nav" hidden>
+    <button type="button" id="nav-home" class="tab">Home</button>
+    <span id="nav-ws" class="nav-ws"></span>
+    <span id="quick-links" class="quick-links" role="group" aria-label="Quick links"></span>
+    <button type="button" id="palette-open" class="secondary" title="Command palette (Ctrl/Cmd + K)">Ctrl K</button>
+    <label class="persona-label">Persona <select id="persona-select" title="Persona: changes home and nav order only, never permissions"></select></label>
+    <button type="button" id="logout" class="secondary">Logout</button>
+  </nav>
+  <button type="button" id="help" class="secondary" title="Keyboard shortcuts (?)">?</button>
+  <button type="button" id="theme-toggle" class="secondary" title="Cycle theme: system / light / dark">Theme</button>
+</header>
+<main id="app" class="app"></main>
+</body>
+</html>

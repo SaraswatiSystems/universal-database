@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-database"
+dynamic = ["version"]
+description = "Multi-model database (row, column, time-series, blob, vector) in pure Python, no dependencies"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+license = { text = "PolyForm-Small-Business-1.0.0 OR PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Abhinav Priyadarshi" }, { name = "Saraswati Systems LLP", email = "admin@saraswatisystems.com" }]
+classifiers = ["License :: Other/Proprietary License", "Programming Language :: Python :: 3.12"]
+
+[project.optional-dependencies]
+msgpack = ["msgpack"]
+
+[project.scripts]
+udb = "main:main"
+udb-cli = "db_cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE.md", "LICENSE-NONCOMMERCIAL.md", "NOTICE", "CLA.md"]
+py-modules = ["db_cli", "http_gateway", "main", "ui_agent", "ui_ai_graph", "ui_ai", "ui_catalog", "ui_cost", "ui_drift", "ui_evals", "ui_explorer", "ui_observe", "ui_profile", "ui_quality", "ui_querybuilder", "ui_reports", "ui_runas", "ui_schedule", "ui_scheduler", "ui_showcode", "ui_slo", "ui_usage"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["engine*", "services*", "ui*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.js", "*.css", "*.html", "*.json"]
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }

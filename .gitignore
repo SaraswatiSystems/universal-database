@@ -1,0 +1,66 @@
+# .gitignore for Python projects
+__pycache__/
+.pyc
+*.pyc
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.log
+*.sqlite3
+*.db
+*.pkl
+*.h5
+*.bak
+*.swp
+.DS_Store
+.env
+.venv
+ENV/
+venv/
+ENV.bak/
+venv.bak/
+.idea/
+.vscode/
+*.iml
+*.sublime-workspace
+*.sublime-project
+# Ignore PyCharm project files
+*.pyc
+*.pyo
+*.pyd
+.Python
+.mypy_cache/
+.pytest_cache/
+.coverage
+.tox/
+.cache/
+output/
+# Ignore test and data folders
+/test_wal_simple/
+data/
+# Ignore OS generated files
+Thumbs.db
+Desktop.ini
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# DatabaseEngine single-writer lock files
+.lock
+**/.lock
+
+# G6 (2026-12-11): secrets and local run artifacts, never commit
+*backup_hmac.key
+audit.log
+audit.log.head
+db.conf
+demo_data/
+d3file*/
+/ix
+tmp*/
+d3file*/
+demo_data/
+/ix
