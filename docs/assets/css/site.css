@@ -37,6 +37,17 @@ a { color: inherit; }
 .nav { display: flex; align-items: center; gap: 18px; max-width: var(--maxw); margin: 0 auto; padding: 14px 28px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
 .brand-mark { display: block; height: 28px; width: auto; }
+.brand-flip { position: relative; width: 30px; height: 30px; perspective: 240px; display: inline-block; flex: none; }
+.brand-flip .face { position: absolute; inset: 0; width: 30px; height: 30px; object-fit: contain; transition: transform .42s ease-in; transform-origin: 50% 50%; }
+.brand-flip .front { transform: rotateY(0deg); transition-delay: .42s; transition-timing-function: ease-out; }
+.brand-flip .back { transform: rotateY(90deg); transition-delay: 0s; }
+.brand:hover .brand-flip .front, .brand:focus-visible .brand-flip .front, .brand-flip.flipped .front { transform: rotateY(90deg); transition-delay: 0s; transition-timing-function: ease-in; }
+.brand:hover .brand-flip .back, .brand:focus-visible .brand-flip .back, .brand-flip.flipped .back { transform: rotateY(0deg); transition-delay: .42s; transition-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-flip .face { transition: none !important; }
+  .brand:hover .brand-flip .front, .brand-flip.flipped .front { transform: none; }
+  .brand:hover .brand-flip .back, .brand-flip.flipped .back { transform: rotateY(90deg); }
+}
 .brand-text { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; }
 .brand-dim { color: var(--muted); font-weight: 400; }
 .product { display: inline-flex; align-items: center; padding-left: 18px; border-left: 1px solid var(--line-2);

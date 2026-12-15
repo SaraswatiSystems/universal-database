@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="{{ '/assets/' | relative_url }}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,7 +23,10 @@
   <div class="nav-shell">
     <header class="nav">
       <a class="brand" href="{{ site.company_url }}" title="Saraswati Systems">
-        <img class="brand-mark" src="{{ '/assets/logo.svg' | relative_url }}" alt="Saraswati Systems logo" />
+        <span class="brand-flip" aria-hidden="true">
+          <img class="brand-mark face front" src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="28" height="28" />
+          <img class="brand-mark face back ananta-mark" src="{{ '/assets/ananta.svg' | relative_url }}" alt="" width="28" height="28" />
+        </span>
         <span class="brand-text">Saraswati <span class="brand-dim">Systems</span></span>
       </a>
       <a class="product" href="{{ '/wiki/' | relative_url }}">{{ site.title }} <span class="mono-tag">Docs</span></a>
