@@ -64,3 +64,7 @@ tmp*/
 d3file*/
 demo_data/
 /ix
+
+# Local GitHub Pages (Jekyll) build output
+_site/
+.jekyll-cache/

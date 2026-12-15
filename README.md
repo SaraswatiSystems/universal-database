@@ -6,6 +6,10 @@ A multi-model database with 5 storage engines (row, column, time-series, blob, v
 
 See [CHANGELOG.md](CHANGELOG.md) for highlights, upgrade notes and known limitations. Install with `pip install .` (Python 3.12+); console scripts `udb` (`main:main`) and `udb-cli` (`db_cli:main`).
 
+## Documentation
+
+The [wiki](docs/wiki/index.md) has step-by-step guides, a cheat sheet and practice labs with solutions.
+
 ## Quick Start
 
 ```python
@@ -115,7 +119,7 @@ db.execute_sql("DROP TABLE IF EXISTS t")
 db.execute_sql("SELECT * FROM users WHERE age > ?", [21])
 db.execute_sql("INSERT INTO users (id, name) VALUES (1, 'a'), (2, 'b') RETURNING id", txn_id=tx)
 db.execute_sql("EXPLAIN SELECT * FROM users")
-db.execute_sql("SHOW TABLES")   # also DESCRIBE <t>, SHOW INDEXES
+db.execute_sql("SHOW TABLES")   # also DESCRIBE <t>, SHOW INDEXES FROM <t>
 ```
 
 ### Transactions
@@ -127,8 +131,8 @@ from services.data_plane.core.transaction.interface import IsolationLevel
 # strong as the requested level). enable_mvcc=True (default off) lets autocommit reads use snapshots.
 txn = db.begin_transaction(isolation_level=IsolationLevel.SERIALIZABLE)
 try:
-    db.insert("orders", order_data, transaction=txn)
-    db.update("inventory", {"sku": sku}, {"quantity": new_qty}, transaction=txn)
+    db.insert("orders", order_data, txn_id=txn)
+    db.update("inventory", {"sku": sku}, {"quantity": new_qty}, txn_id=txn)
     db.commit_transaction(txn)
 except Exception:
     db.rollback_transaction(txn)
@@ -181,16 +185,15 @@ suggestions = index.suggest("pytho")   # prefix suggestions
 # Note: with enable_constraints=True, constraints are enforced automatically on
 # insert/update/delete; violations raise ConstraintViolationError
 # (services.data_plane.core.constraints.interface).
-db = DatabaseEngine(enable_constraints=True, enable_triggers=True)
+# Triggers, stored procedures and UDFs are all enabled by enable_procedures=True.
+db = DatabaseEngine(enable_constraints=True, enable_procedures=True)
 db.constraint_add_check("orders", "total > 0", constraint_name="total_positive")
 db.constraint_add_unique("orders", ["id"], constraint_name="id_unique")
 
-db.create_trigger(
-    name="audit_order_changes",
-    table="orders",
-    event="INSERT",
-    timing="AFTER",
-    action=lambda old, new: print(f"Order created: {new}")
+# trigger_register(table, name, timing, event, body); the body is SQL / PL/SQL.
+db.trigger_register(
+    "orders", "audit_order_changes", "AFTER", "INSERT",
+    "INSERT INTO order_audit (order_id, note) VALUES (NEW.id, 'created');"
 )
 # Triggers fire on insert, update and delete, including via SQL. A BEFORE trigger
 # can rewrite NEW; RAISE EXCEPTION 'msg' raises TriggerAbortError with the message.
@@ -261,14 +264,10 @@ power loss. `file` and `lsm` storage are crash-durable (`memory` is not); `lsm` 
 
 ## What This Project Is
 
-- A modular system for learning how databases work
-- A platform for experimenting with SQL, document, time-series, and vector workloads
-- A reference implementation of database concepts
-
-## What This Project Is Not
-
-- A production-ready, cloud-scale database
-- A replacement for mature systems like PostgreSQL, MongoDB, or Snowflake
+- A multi-model database that can be used in production systems, as of release 1.0.0
+- One engine for SQL, document, time-series, vector, blob and full-text workloads
+- Durable and transactional: write-ahead logging, crash recovery, ACID transactions, signed backups
+- A modular, readable codebase that is also good for learning how databases work
 
 ## License
 

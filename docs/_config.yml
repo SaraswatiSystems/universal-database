@@ -1,0 +1,8 @@
+# GitHub Pages configuration. The site is built by GitHub's own Jekyll: no local tools,
+# libraries or CI are needed. Enable it under Settings -> Pages -> Deploy from a branch -> /docs.
+title: Universal Database
+description: Guides, cheat sheet and practice labs
+theme: jekyll-theme-cayman
+markdown: kramdown
+kramdown:
+  input: GFM
