@@ -8,7 +8,9 @@ See [CHANGELOG.md](CHANGELOG.md) for highlights, upgrade notes and known limitat
 
 ## Documentation
 
-The [wiki](docs/wiki/index.md) has step-by-step guides, a cheat sheet and practice labs with solutions.
+Read the documentation at **[saraswatisystems.github.io/universal-database](https://saraswatisystems.github.io/universal-database/)**: step-by-step guides, a cheat sheet and practice labs with solutions.
+
+The same pages are in this repository under [docs/wiki](docs/wiki/index.md).
 
 ## Quick Start
 
