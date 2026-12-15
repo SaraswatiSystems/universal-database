@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 76" role="img" aria-label="Saraswati Systems">
+  <defs>
+    <linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd18a"/>
+      <stop offset="0.5" stop-color="#ffb454"/>
+      <stop offset="1" stop-color="#ff8c42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- lotus (padma): the seat of vidya — five petals -->
+  <g fill="url(#ssg)">
+    <path d="M50 52 C41 41 41 24 50 8 C59 24 59 41 50 52 Z"/>
+    <path d="M50 52 C41 41 41 24 50 8 C59 24 59 41 50 52 Z" transform="rotate(-36 50 52) scale(1)" opacity=".85"/>
+    <path d="M50 52 C41 41 41 24 50 8 C59 24 59 41 50 52 Z" transform="rotate(36 50 52)" opacity=".85"/>
+    <path d="M50 52 C43 44 43 32 50 20 C57 32 57 44 50 52 Z" transform="rotate(-70 50 52)" opacity=".6"/>
+    <path d="M50 52 C43 44 43 32 50 20 C57 32 57 44 50 52 Z" transform="rotate(70 50 52)" opacity=".6"/>
+  </g>
+
+  <!-- the river (Sarasvatī) — flow of knowledge -->
+  <g fill="none" stroke="url(#ssg)" stroke-width="4.5" stroke-linecap="round">
+    <path d="M10 62 C24 55 34 69 50 62 S76 55 90 62"/>
+    <path d="M22 72 C33 67 40 76 50 72 S67 67 78 72" opacity=".6"/>
+  </g>
+</svg>

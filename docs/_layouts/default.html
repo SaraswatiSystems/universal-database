@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.title }}: {{ site.description }}" />
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}" />
+  <meta property="og:description" content="{{ site.title }}: {{ site.description }}" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f3ead8" />
+  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/logo.svg' | relative_url }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+
+  <div class="nav-shell">
+    <header class="nav">
+      <a class="brand" href="{{ site.company_url }}" title="Saraswati Systems">
+        <img class="brand-mark" src="{{ '/assets/logo.svg' | relative_url }}" alt="Saraswati Systems logo" />
+        <span class="brand-text">Saraswati <span class="brand-dim">Systems</span></span>
+      </a>
+      <a class="product" href="{{ '/wiki/' | relative_url }}">{{ site.title }} <span class="mono-tag">Docs</span></a>
+      <nav class="nav-links" aria-label="Project">
+        <a href="{{ site.release_url }}">Release 1.0.0</a>
+        <a href="{{ site.repo_url }}">GitHub</a>
+        <button class="theme-btn" type="button" aria-label="Switch between parchment and night theme" title="Switch theme"><span aria-hidden="true">◐</span></button>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    </header>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <a class="side-home" href="{{ '/wiki/' | relative_url }}"{% if page.url == '/wiki/' %} aria-current="page"{% endif %}>Wiki home</a>
+      {% for group in site.data.nav %}
+      <h4>{{ group.title }}</h4>
+      <ul>
+        {% for item in group.pages %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </aside>
+
+    <main class="doc" id="content">
+      <article class="prose">
+{{ content }}
+      </article>
+      <nav class="pager" aria-label="Previous and next page"></nav>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img class="brand-mark" src="{{ '/assets/logo.svg' | relative_url }}" alt="" />
+          <div>
+            <div class="brand-text">Saraswati Systems</div>
+            <div class="footer-tag">Knowledge is infrastructure.</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Docs</h4>
+        <a href="{{ '/wiki/' | relative_url }}">Wiki home</a>
+        <a href="{{ '/wiki/Getting-Started.html' | relative_url }}">Getting Started</a>
+        <a href="{{ '/wiki/Practice-Labs.html' | relative_url }}">Practice Labs</a>
+        <a href="{{ '/wiki/Cheat-Sheet.html' | relative_url }}">Cheat Sheet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="{{ site.repo_url }}">Source on GitHub</a>
+        <a href="{{ site.release_url }}">Release 1.0.0</a>
+        <a href="{{ site.repo_url }}/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="{{ site.repo_url }}/blob/main/NOTICE">Licence</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="{{ site.company_url }}">saraswatisystems.com</a>
+        <a href="{{ site.company_url }}/stack/">The Stack</a>
+        <a href="{{ site.company_url }}/about/">About</a>
+        <a href="https://github.com/SaraswatiSystems">GitHub organization</a>
+      </div>
+    </div>
+    <div class="footer-legal"><span>Saraswati Systems LLP · Universal Database 1.0.0</span><span>© 2026</span></div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

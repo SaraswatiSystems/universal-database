@@ -1,0 +1,24 @@
+# Sidebar of the docs site, in reading order. url is the built page (wiki/Name.md -> /wiki/Name.html).
+- title: Learn
+  pages:
+    - { title: Getting Started, url: /wiki/Getting-Started.html }
+    - { title: Core Concepts, url: /wiki/Core-Concepts.html }
+    - { title: Python API, url: /wiki/Python-API.html }
+    - { title: SQL Guide, url: /wiki/SQL-Guide.html }
+    - { title: Transactions, url: /wiki/Transactions.html }
+    - { title: Storage and Durability, url: /wiki/Storage-and-Durability.html }
+    - { title: Specialised Engines, url: /wiki/Specialised-Engines.html }
+    - { title: Search and Indexes, url: /wiki/Search-and-Indexes.html }
+    - { title: "Constraints, Triggers, Procedures", url: /wiki/Constraints-Triggers-Procedures.html }
+    - { title: Security, url: /wiki/Security.html }
+    - { title: CLI and Shell, url: /wiki/CLI-and-Shell.html }
+    - { title: HTTP Gateway and Web UI, url: /wiki/HTTP-Gateway-and-Web-UI.html }
+    - { title: Operations, url: /wiki/Operations.html }
+    - { title: More Features, url: /wiki/More-Features.html }
+- title: Practise
+  pages:
+    - { title: Practice Labs, url: /wiki/Practice-Labs.html }
+    - { title: Cheat Sheet, url: /wiki/Cheat-Sheet.html }
+- title: Reference
+  pages:
+    - { title: Limitations and FAQ, url: /wiki/Limitations-and-FAQ.html }

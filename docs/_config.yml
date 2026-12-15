@@ -1,8 +1,13 @@
 # GitHub Pages configuration. The site is built by GitHub's own Jekyll: no local tools,
 # libraries or CI are needed. Enable it under Settings -> Pages -> Deploy from a branch -> /docs.
+#
+# Look and feel: _layouts/default.html + assets/css/site.css + assets/js/site.js, in the same
+# parchment theme as saraswatisystems.com. The sidebar is _data/nav.yml: add new pages there.
 title: Universal Database
 description: Guides, cheat sheet and practice labs
-theme: jekyll-theme-cayman
+company_url: https://saraswatisystems.com
+repo_url: https://github.com/SaraswatiSystems/universal-database
+release_url: https://github.com/SaraswatiSystems/universal-database/releases/tag/v1.0.0
 markdown: kramdown
 kramdown:
   input: GFM
